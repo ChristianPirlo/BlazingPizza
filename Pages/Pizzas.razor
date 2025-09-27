@@ -1,0 +1,32 @@
+@page "/pizzas"
+@using BlazingPizza.Data
+
+<h3>Daftar Pizza</h3>
+
+@if (pizzaList == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <ul>
+        @foreach (var pizza in pizzaList)
+        {
+            <li>@pizza.Name - Rp @pizza.Price</li>
+        }
+    </ul>
+}
+
+@code {
+    private List<Pizza> pizzaList;
+
+    protected override void OnInitialized()
+    {
+        pizzaList = new List<Pizza>
+        {
+            new Pizza { Id = 1, Name = "Margherita", Price = 50000 },
+            new Pizza { Id = 2, Name = "Pepperoni", Price = 65000 },
+            new Pizza { Id = 3, Name = "Vegetarian", Price = 55000 }
+        };
+    }
+}

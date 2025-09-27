@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build results
+bin/
+obj/
+out/
+
+# Package dependencies
+*.nupkg
+*.snupkg
+
+# Others
+*.log
+*.DS_Store
